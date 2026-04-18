@@ -27,8 +27,14 @@ builder.Services.AddOptions<ImportOptions>()
 // Register infrastructure services (IOrderService, IOrderReadQueries, IImportQueue, etc.)
 builder.Services.AddInfrastructure();
 
+// Register MCP server with stdio transport and tool discovery
+// Tools are discovered via [McpServerToolType] and [McpServerTool] attributes
+builder.Services
+    .AddMcpServer()
+    .WithStdioServerTransport()
+    .WithToolsFromAssembly();
+
 var host = builder.Build();
 
-// Placeholder: just exit for now (will implement MCP server and tools next)
-Console.Error.WriteLine("MCP Server starting...");
+Console.Error.WriteLine("MCP Server starting with stdio transport...");
 await host.RunAsync();
