@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Northwind.Infrastructure\Northwind.Infrastructure.csproj" />
+    <ProjectReference Include="..\Northwind.Application\Northwind.Application.csproj" />
   </ItemGroup>
 
 </Project>
