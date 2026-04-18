@@ -4,6 +4,7 @@
     <Project Path="src/Northwind.Application/Northwind.Application.csproj" />
     <Project Path="src/Northwind.Domain/Northwind.Domain.csproj" />
     <Project Path="src/Northwind.Infrastructure/Northwind.Infrastructure.csproj" />
+    <Project Path="src/Northwind.McpServer/Northwind.McpServer.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Northwind.IntegrationTests/Northwind.IntegrationTests.csproj" />

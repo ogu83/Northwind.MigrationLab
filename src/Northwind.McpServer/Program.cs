@@ -1,5 +1,9 @@
-﻿using Microsoft.Extensions.Hosting;
+﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using Northwind.Infrastructure;
+using Northwind.Infrastructure.Options;
 
 var builder = Host.CreateApplicationBuilder(args);
 
@@ -10,13 +14,21 @@ builder.Logging.AddConsole(o =>
     o.LogToStandardErrorThreshold = LogLevel.Trace;
 });
 
-// TODO: Register MCP server and tools
-// - Create OrderTools class
-// - Register with DI container
-// - Configure stdio transport
+// Register typed options
+builder.Services.AddOptions<DatabaseOptions>()
+    .BindConfiguration(DatabaseOptions.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+builder.Services.AddOptions<ImportOptions>()
+    .BindConfiguration(ImportOptions.SectionName)
+    .ValidateOnStart();
+
+// Register infrastructure services (IOrderService, IOrderReadQueries, IImportQueue, etc.)
+builder.Services.AddInfrastructure();
 
 var host = builder.Build();
 
-// Placeholder: just exit for now (will implement MCP server next)
+// Placeholder: just exit for now (will implement MCP server and tools next)
 Console.Error.WriteLine("MCP Server starting...");
 await host.RunAsync();
